@@ -317,8 +317,8 @@ const ko = {
   'entry.addMood': '기분 추가',
   'entry.chooseMood': '기분 고르기',
 
-  'feedback.lead': '아이디어나 불편한 점 있어요?',
-  'feedback.link': '개발자에게 알려주기',
+  'feedback.lead': '의견이나 불편한 점이 있나요?',
+  'feedback.link': '알려주세요',
   'feedback.subject': 'nu. 피드백',
   'feedback.copied': '이메일 주소가 복사됐어요',
 

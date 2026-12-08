@@ -155,7 +155,7 @@ export default async function run(browser, urls) {
   const ko = await openPage(browser, urls.native, { language: 'ko-KR', local: { __mockFirstLaunch: String(Date.now() - 8 * DAY) } });
   t.check('Korean question', await ko.$eval('#surveyQuestion', el => el.textContent) === 'nu.를 주로 언제 쓰세요?');
   t.check('Korean answers', (await ko.$$eval('#surveyOptions .survey-option', els => els.map(e => e.textContent))).join('/') === '일하는 중/공부 중/집안일/하루 정리할 때/기타');
-  t.check('Korean feedback line', await ko.$eval('#modalOverlay .feedback-line', el => el.textContent) === '아이디어나 불편한 점 있어요? 개발자에게 알려주기');
+  t.check('Korean feedback line', await ko.$eval('#modalOverlay .feedback-line', el => el.textContent) === '의견이나 불편한 점이 있나요? 알려주세요');
   await ko.close();
 
   return t.failures;
