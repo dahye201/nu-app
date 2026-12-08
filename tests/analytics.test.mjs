@@ -67,27 +67,58 @@ export default async function run(browser, urls) {
   t.check('reply text not sent', !JSON.stringify(await signals(r)).includes('lock screen'));
   await r.close();
 
-  t.section('feedback link');
-  const f = await openPage(browser, urls.native);
-  t.check('shown when an address is set', await f.$eval('#feedbackBtn', el => !el.hidden && el.offsetParent !== null));
-  await click(f, '#feedbackBtn'); await wait(100);
+  t.section('feedback link (Reminders and Themes sheets)');
+  const REMINDERS_OFF = { nu_reminders: { enabled: false, asked: true, mode: 'random', times: ['09:00'] } };
+  const line = sheet => `${sheet} .feedback-line`;
+  const f = await openPage(browser, urls.native, { local: REMINDERS_OFF });
+  t.check('not on the main screen', !(await f.$('.container .feedback-line')));
+
+  await click(f, '#premiumBtn'); await wait(250);
+  const themes = await f.$eval(line('#modalOverlay'), el => {
+    const close = document.getElementById('closeModalBtn2').getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    return { visible: !el.hidden && el.offsetParent !== null, align: getComputedStyle(el).textAlign, gap: Math.round(close.top - r.bottom), text: el.textContent };
+  });
+  t.check('Themes: shown below the swatches, left aligned', themes.visible && themes.align === 'left', JSON.stringify(themes));
+  t.check('Themes: 16px above Close', themes.gap === 16, String(themes.gap));
+  t.check('text: "Ideas or bugs? Tell the developer"', themes.text === 'Ideas or bugs? Tell the developer', themes.text);
+  t.check('only the second part is the underlined link', await f.$eval(line('#modalOverlay') + ' .feedback-link', el => el.textContent === 'Tell the developer' && getComputedStyle(el).textDecorationLine === 'underline'));
+  await click(f, line('#modalOverlay') + ' .feedback-link'); await wait(100);
   const mailto = await f.evaluate(() => window.__mailto || '');
   const body = decodeURIComponent(mailto.split('body=')[1] || '');
   t.check('opens Mail to the address', mailto.startsWith('mailto:hi%40example.com?subject='), mailto);
   t.check('app and iOS versions at the bottom of the body', body.trimEnd().endsWith('nu. 1.3 (7)\niOS 26.1'), JSON.stringify(body));
-  t.check('Mail opened: link text unchanged', await f.$eval('#feedbackBtn', el => el.textContent) === 'Send feedback');
+  t.check('Mail opened: no toast', await f.$eval('#infoToast', el => !el.classList.contains('visible')));
+  await click(f, '#closeModalBtn2'); await wait(200);
+
+  await click(f, '#remindBtn'); await wait(250);
+  const rem = await f.$eval(line('#remindOverlay'), el => ({
+    visible: !el.hidden && el.offsetParent !== null,
+    align: getComputedStyle(el).textAlign,
+    afterHints: el.getBoundingClientRect().top >= document.getElementById('remindHint').getBoundingClientRect().bottom,
+    usable: !el.closest('.rm-disabled'),
+  }));
+  t.check('Reminders: shown under the hints, left aligned', rem.visible && rem.align === 'left' && rem.afterHints, JSON.stringify(rem));
+  t.check('Reminders off: still tappable (not dimmed with the settings)', rem.usable);
+  await f.evaluate(() => { window.__mailto = null; });
+  await click(f, line('#remindOverlay') + ' .feedback-link'); await wait(100);
+  t.check('Reminders link opens Mail too', (await f.evaluate(() => window.__mailto || '')).startsWith('mailto:'));
   await f.close();
-  const nomail = await openPage(browser, urls.native, { local: { __mockMailApp: '0' } });
-  await click(nomail, '#feedbackBtn'); await wait(100);
-  t.check('no mail app: says the address was copied', await nomail.$eval('#feedbackBtn', el => el.textContent) === 'Address copied: hi@example.com');
-  await wait(2700);
-  t.check('…then back to "Send feedback"', await nomail.$eval('#feedbackBtn', el => el.textContent) === 'Send feedback');
+
+  const nomail = await openPage(browser, urls.native, { local: { ...REMINDERS_OFF, __mockMailApp: '0' } });
+  await click(nomail, '#premiumBtn'); await wait(250);
+  await click(nomail, line('#modalOverlay') + ' .feedback-link'); await wait(100);
+  t.check('no mail app: "Email address copied" toast', await nomail.$eval('#infoToast', el => el.classList.contains('visible') && el.textContent === 'Email address copied'));
+  t.check('the address is never shown on screen', !(await nomail.evaluate(() => document.body.innerText.includes('@'))));
+  await wait(2500);
+  t.check('toast goes away', await nomail.$eval('#infoToast', el => !el.classList.contains('visible')));
   await nomail.close();
+
   const nf = await openPage(browser, urls.native, { local: { __mockFeedbackEmail: '' } });
-  t.check('hidden when no address is set', await nf.$eval('#feedbackBtn', el => el.hidden));
+  t.check('hidden when no address is set', await nf.$$eval('.feedback-line', els => els.length === 2 && els.every(el => el.hidden)));
   await nf.close();
   const web = await openPage(browser, urls.web);
-  t.check('hidden in the browser build', await web.$eval('#feedbackBtn', el => el.hidden));
+  t.check('hidden in the browser build', await web.$$eval('.feedback-line', els => els.every(el => el.hidden)));
   t.check('no survey in the browser build', await web.$eval('#surveyCard', el => el.hidden));
   await web.close();
 
@@ -124,7 +155,7 @@ export default async function run(browser, urls) {
   const ko = await openPage(browser, urls.native, { language: 'ko-KR', local: { __mockFirstLaunch: String(Date.now() - 8 * DAY) } });
   t.check('Korean question', await ko.$eval('#surveyQuestion', el => el.textContent) === 'nu.를 주로 언제 쓰세요?');
   t.check('Korean answers', (await ko.$$eval('#surveyOptions .survey-option', els => els.map(e => e.textContent))).join('/') === '일하는 중/공부 중/집안일/하루 정리할 때/기타');
-  t.check('Korean feedback link', await ko.$eval('#feedbackBtn', el => el.textContent) === '피드백 보내기');
+  t.check('Korean feedback line', await ko.$eval('#modalOverlay .feedback-line', el => el.textContent) === '아이디어나 불편한 점 있어요? 개발자에게 알려주기');
   await ko.close();
 
   return t.failures;

@@ -1,6 +1,6 @@
-// "Send feedback" link at the bottom of the main screen, and the one-question survey card shown
-// once, on the first launch a week after install. Both need the native app (versions, install
-// date), so neither appears in the browser build.
+// "Ideas or bugs? Tell the developer" in the Reminders and Themes sheets, and the one-question
+// survey card shown once, on the first launch a week after install. Both need the native app
+// (versions, install date), so neither appears in the browser build.
 import { getAppInfo, markSurveyDone, openFeedbackMail, track, EVENT } from './analytics.js';
 import { t } from './i18n.js';
 
@@ -23,19 +23,26 @@ export function feedbackMailto({ feedbackEmail, appVersion, osVersion }) {
     + `?subject=${encodeURIComponent(t('feedback.subject'))}&body=${encodeURIComponent(body)}`;
 }
 
-function initFeedbackLink(info, { tap }) {
+let toastTimer = null;
+function showToast(text) {
+  const toast = document.getElementById('infoToast');
+  toast.textContent = text;
+  toast.classList.add('visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('visible'), 2200);
+}
+
+/** "Ideas or bugs? Tell the developer" in the Reminders and Themes sheets. */
+function initFeedbackLinks(info, { tap }) {
   if (!info.feedbackEmail) return; // no address set in NuConfig.swift yet
-  const btn = document.getElementById('feedbackBtn');
-  btn.hidden = false;
-  let resetTimer = null;
-  btn.addEventListener('click', async () => {
-    tap();
-    const { copied } = await openFeedbackMail(feedbackMailto(info));
-    if (!copied) return; // Mail opened (or nothing to do)
-    // No mail app: the address was copied instead; say so in the link itself for a moment
-    btn.textContent = t('feedback.copied', info.feedbackEmail);
-    clearTimeout(resetTimer);
-    resetTimer = setTimeout(() => { btn.textContent = t('feedback.send'); }, 2500);
+  document.querySelectorAll('.feedback-line').forEach(line => {
+    line.hidden = false;
+    line.querySelector('.feedback-link').addEventListener('click', async () => {
+      tap();
+      const { copied } = await openFeedbackMail(feedbackMailto(info));
+      // No mail app: the address is on the clipboard instead (never shown on screen)
+      if (copied) showToast(t('feedback.copied'));
+    });
   });
 }
 
@@ -68,6 +75,6 @@ function initSurvey(info, { tap }) {
 export async function initFeedback(deps) {
   const info = await getAppInfo();
   if (!info) return;
-  initFeedbackLink(info, deps);
+  initFeedbackLinks(info, deps);
   initSurvey(info, deps);
 }

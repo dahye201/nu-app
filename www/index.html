@@ -1189,14 +1189,31 @@
       color: var(--text);
     }
 
-    /* ── Footer: Send feedback ── */
-    .app-footer {
-      margin-top: 40px;
-      padding-bottom: 24px;
+    /* ── "Ideas or bugs? Tell the developer" (Reminders and Themes sheets) ── */
+    .feedback-line {
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--muted);
+      text-align: left;
     }
-
-    .feedback-btn { font-size: 12px; }
-    .feedback-btn[hidden] { display: none; }
+    .feedback-line[hidden] { display: none; }
+    .feedback-link {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      margin: -4px 0;
+      font: inherit;
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+    .feedback-link:hover { color: var(--text); }
+    /* Reminders: reads as the last hint line (the hints end with a 16px gap) */
+    #remindOverlay .feedback-line { margin: -10px 0 16px; }
+    /* Themes: below the swatches, 16px above Close */
+    #premiumUnlocked .feedback-line { margin: 14px 0 16px; }
+    #premiumUnlocked .feedback-line:not([hidden]) + .modal-actions { margin-top: 0; }
 
     /* ── Survey card (once, a week after install) ── */
     .survey-card {
@@ -1652,6 +1669,8 @@
           <button class="theme-swatch" data-swatch="deepblue" data-premium aria-label="Deep Blue theme"><span class="swatch-label">Deep Blue</span><span class="swatch-lock" aria-hidden="true"></span></button>
           <button class="theme-swatch" data-swatch="paper" data-premium aria-label="Paper theme"><span class="swatch-label">Paper</span><span class="swatch-lock" aria-hidden="true"></span></button>
         </div>
+        <!-- Feedback (src/feedback.js) -->
+        <p class="feedback-line" hidden><span data-i18n="feedback.lead">Ideas or bugs?</span> <button type="button" class="feedback-link" data-i18n="feedback.link">Tell the developer</button></p>
         <div class="modal-actions">
           <button class="modal-close" id="closeModalBtn2" data-i18n="common.close">Close</button>
         </div>
@@ -1702,6 +1721,8 @@
           <p id="remindHintRecap"></p>
         </div>
       </div>
+      <!-- Feedback (src/feedback.js): outside remindBody so it stays usable while reminders are off -->
+      <p class="feedback-line" hidden><span data-i18n="feedback.lead">Ideas or bugs?</span> <button type="button" class="feedback-link" data-i18n="feedback.link">Tell the developer</button></p>
       <div class="modal-actions">
         <button class="modal-close" id="remindClose" data-i18n="common.close">Close</button>
       </div>
@@ -1848,15 +1869,13 @@
     <div class="recap" id="recap" style="display:none">
       <button class="copy-btn" id="copyBtn" data-i18n="main.copy">Copy today's log</button>
     </div>
-
-    <div class="app-footer">
-      <button class="copy-btn feedback-btn" id="feedbackBtn" data-i18n="feedback.send" hidden>Send feedback</button>
-    </div>
   </div>
 
   <div class="entry-toast" id="entryToast" role="status" aria-live="polite">
     <span data-i18n="entry.deleted">Entry deleted</span><span aria-hidden="true">·</span><button type="button" data-i18n="entry.undo">Undo</button>
   </div>
+
+  <div class="entry-toast" id="infoToast" role="status" aria-live="polite"></div>
 
   <script src="bundle.js"></script>
 </body>

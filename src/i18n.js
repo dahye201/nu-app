@@ -170,10 +170,11 @@ const en = {
   'entry.addMood': 'Add mood',
   'entry.chooseMood': 'Choose a mood',
 
-  // Feedback (bottom of the main screen)
-  'feedback.send': 'Send feedback',
+  // Feedback (Reminders and Themes sheets)
+  'feedback.lead': 'Ideas or bugs?',
+  'feedback.link': 'Tell the developer',
   'feedback.subject': 'nu. feedback',
-  'feedback.copied': email => `Address copied: ${email}`,
+  'feedback.copied': 'Email address copied',
 
   // One-question survey card (once, a week after install)
   'survey.question': 'When do you usually use nu.?',
@@ -316,9 +317,10 @@ const ko = {
   'entry.addMood': '기분 추가',
   'entry.chooseMood': '기분 고르기',
 
-  'feedback.send': '피드백 보내기',
+  'feedback.lead': '아이디어나 불편한 점 있어요?',
+  'feedback.link': '개발자에게 알려주기',
   'feedback.subject': 'nu. 피드백',
-  'feedback.copied': email => `주소를 복사했어요: ${email}`,
+  'feedback.copied': '이메일 주소가 복사됐어요',
 
   'survey.question': 'nu.를 주로 언제 쓰세요?',
   'survey.work': '일하는 중',
