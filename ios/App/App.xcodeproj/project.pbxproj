@@ -8,9 +8,6 @@
 
 /* Begin PBXBuildFile section */
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
-		A7A100000000000000000003 /* TelemetryDeck in Frameworks */ = {isa = PBXBuildFile; productRef = A7A100000000000000000002 /* TelemetryDeck */; };
-		A7A100000000000000000004 /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7A100000000000000000005 /* Analytics.swift */; };
-		A7A100000000000000000006 /* NuConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7A100000000000000000007 /* NuConfig.swift */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
 		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
@@ -18,9 +15,11 @@
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
-		C5C30FB64F644A20A273E887 /* NuReminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AC6004F9C5044BBA6ED0E18 /* NuReminders.swift */; };
 		89930C39368B443394C31CCA /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000583873AE7476B81155DF9 /* MainViewController.swift */; };
 		A1B2C3D4E5F6071829304150 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6071829304151 /* Localizable.strings */; };
+		A7A100000000000000000003 /* TelemetryDeck in Frameworks */ = {isa = PBXBuildFile; productRef = A7A100000000000000000002 /* TelemetryDeck */; };
+		A7A100000000000000000004 /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7A100000000000000000005 /* Analytics.swift */; };
+		A7A100000000000000000006 /* NuConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7A100000000000000000007 /* NuConfig.swift */; };
 		B10C0DE0000000000000000C /* NuWidgetShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10C0DE00000000000000001 /* NuWidgetShared.swift */; };
 		B10C0DE0000000000000000D /* NuWidgetShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10C0DE00000000000000001 /* NuWidgetShared.swift */; };
 		B10C0DE0000000000000000E /* NuWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10C0DE00000000000000002 /* NuWidget.swift */; };
@@ -28,6 +27,7 @@
 		B10C0DE00000000000000010 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = B10C0DE00000000000000008 /* Localizable.strings */; };
 		B10C0DE00000000000000011 /* NuWidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10C0DE0000000000000000A /* NuWidgetBridge.swift */; };
 		B10C0DE00000000000000012 /* NuWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B10C0DE0000000000000000B /* NuWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C5C30FB64F644A20A273E887 /* NuReminders.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AC6004F9C5044BBA6ED0E18 /* NuReminders.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -55,6 +55,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		000583873AE7476B81155DF9 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -64,11 +65,12 @@
 		504EC3111FED79650016851F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
-		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
 		7AC6004F9C5044BBA6ED0E18 /* NuReminders.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NuReminders.swift; sourceTree = "<group>"; };
-		000583873AE7476B81155DF9 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
+		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
 		A1B2C3D4E5F6071829304152 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A1B2C3D4E5F6071829304153 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A7A100000000000000000005 /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
+		A7A100000000000000000007 /* NuConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NuConfig.swift; sourceTree = "<group>"; };
 		B10C0DE00000000000000001 /* NuWidgetShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NuWidgetShared.swift; sourceTree = "<group>"; };
 		B10C0DE00000000000000002 /* NuWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NuWidget.swift; sourceTree = "<group>"; };
 		B10C0DE00000000000000003 /* NuWidgetLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NuWidgetLogic.swift; sourceTree = "<group>"; };
@@ -77,8 +79,6 @@
 		B10C0DE00000000000000006 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B10C0DE00000000000000007 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B10C0DE00000000000000009 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
-		A7A100000000000000000005 /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
-		A7A100000000000000000007 /* NuConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NuConfig.swift; sourceTree = "<group>"; };
 		B10C0DE0000000000000000A /* NuWidgetBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NuWidgetBridge.swift; sourceTree = "<group>"; };
 		B10C0DE0000000000000000B /* NuWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NuWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
