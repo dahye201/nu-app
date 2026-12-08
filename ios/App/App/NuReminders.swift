@@ -183,6 +183,10 @@ final class NuReminders: NSObject, UNUserNotificationCenterDelegate {
             let endOfToday = Calendar.current.startOfDay(for: Date()).addingTimeInterval(24 * 60 * 60)
             removeReminders(firingBefore: endOfToday, completion: completionHandler)
 
+        case UNNotificationDefaultActionIdentifier:
+            Analytics.send(.reminderTapped) // tapped the notification itself to open nu.
+            completionHandler()
+
         default:
             completionHandler()
         }

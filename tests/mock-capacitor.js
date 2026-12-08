@@ -6,7 +6,12 @@
 //                                                     and localStorage.clear(), like the real file)
 //   sessionStorage __widgetWrite = '1'             → the app was opened from the widget (taken once);
 //                                                     window.__openFromWidget() does the same while running
+//   sessionStorage __pendingReplies = JSON         → notification replies waiting natively (taken once)
+//   localStorage  __mockFirstLaunch = ms           → install date for the survey card (default: now)
+//   localStorage  __mockFeedbackEmail = '…'        → NuConfig.feedbackEmail (default 'hi@example.com')
+//   sessionStorage __surveyDone = '1'              → the survey card was already shown
 // The widget's latest entry time is recorded in window.__widgetAt (one entry per send in __widgetSends).
+// Analytics signals are recorded in window.__signals as { event, params }.
 // Calls are recorded in window.__calls; scheduled reminders in window.__scheduled.
 const pad = n => String(n).padStart(2, '0');
 const d = new Date();
@@ -17,7 +22,11 @@ window.__skip = localStorage.getItem('__mockSkip') === '1' ? today : null;
 const permission = () => localStorage.getItem('__mockPermission') || 'granted';
 
 const reminders = {
-  takePending: async () => ({ entries: [], skipDay: window.__skip }),
+  takePending: async () => {
+    const entries = JSON.parse(sessionStorage.getItem('__pendingReplies') || '[]');
+    sessionStorage.removeItem('__pendingReplies');
+    return { entries, skipDay: window.__skip };
+  },
   ackPending: async () => ({}),
   getPermission: async () => ({ display: permission() }),
   askPermission: async () => ({ display: permission() === 'prompt' ? 'granted' : permission() }),
@@ -45,11 +54,25 @@ const widget = {
 // Like AppDelegate on nu://write while the app is running: request kept, then the window event
 window.__openFromWidget = () => { sessionStorage.setItem('__widgetWrite', '1'); window.dispatchEvent(new Event('nuWrite')); };
 
+window.__signals = [];
+const analytics = {
+  track: async ({ event, params }) => { window.__signals.push({ event, params }); return {}; },
+  getInfo: async () => ({
+    appVersion: '1.3 (7)',
+    osVersion: 'iOS 26.1',
+    feedbackEmail: localStorage.getItem('__mockFeedbackEmail') ?? 'hi@example.com',
+    firstLaunchAt: Number(localStorage.getItem('__mockFirstLaunch')) || Date.now(),
+    surveyDone: sessionStorage.getItem('__surveyDone') === '1',
+  }),
+  markSurveyDone: async () => { sessionStorage.setItem('__surveyDone', '1'); return {}; },
+};
+
 export const Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios', isPluginAvailable: () => true };
 export function registerPlugin(name) {
   if (name === 'NuReminders') return reminders;
   if (name === 'NuJournal') return journal;
   if (name === 'NuWidget') return widget;
+  if (name === 'NuAnalytics') return analytics;
   return new Proxy({}, { get: () => async () => ({}) });
 }
 export class WebPlugin {}

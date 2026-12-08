@@ -1,6 +1,7 @@
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { isDeletedReply } from './deletedReplies.js';
 import { noteJournalChanged } from './journalMirror.js';
+import { track, EVENT, countBucket } from './analytics.js';
 import { lang, isKo, t, formatWeekday } from './i18n.js';
 
 // Native side: ios/App/App/NuReminders.swift
@@ -311,6 +312,7 @@ async function mergePendingReplies() {
     list.push({ text: reply.text, emoji: null, time: `${pad(when.getHours())}:${pad(when.getMinutes())}`, id: reply.ts, pid: reply.id });
     list.sort((a, b) => a.id - b.id);
     localStorage.setItem(key, JSON.stringify(list)); // throws on failure, so nothing is acknowledged
+    track(EVENT.logCreated, { source: 'notification', todayCountBucket: countBucket(list.length) });
     if (key === todayKey) todayChanged = true;
   }
   noteJournalChanged();
@@ -528,6 +530,7 @@ function chooseMode(mode) {
   if (mode === 'custom' && !deps.isPremium()) { deps.openPaywall(); return; }
   const changed = loadReminderSettings().mode !== mode;
   saveReminderSettings({ ...loadReminderSettings(), mode });
+  if (changed) track(EVENT.reminderSettingsChanged, { mode });
   renderSettings();
   syncReminders({ resume: changed });
 }
@@ -535,6 +538,7 @@ function chooseMode(mode) {
 function updateTimes(times) {
   const added = times.length > loadReminderSettings().times.length;
   saveReminderSettings({ ...loadReminderSettings(), times });
+  track(EVENT.reminderSettingsChanged, { mode: 'custom' }); // times are only edited in Custom
   renderSettings();
   syncReminders({ resume: added });
 }
@@ -572,6 +576,7 @@ export function refreshReminderPremium() {
 
 /** Right after buying from the reminders paywall: back to Reminders, on Custom times, ready to add times. */
 export function openCustomReminderTimes() {
+  if (loadReminderSettings().mode !== 'custom') track(EVENT.reminderSettingsChanged, { mode: 'custom' });
   saveReminderSettings({ ...loadReminderSettings(), mode: 'custom' });
   refreshReminderPremium();
   openReminderSettings();

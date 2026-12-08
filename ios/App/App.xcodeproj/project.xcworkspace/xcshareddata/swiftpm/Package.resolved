@@ -1,5 +1,5 @@
 {
-  "originHash" : "e8d796baeea4bcef793fa7c03c10b71a2462e1ea9ee6cfbac613bc63fc43f0ba",
+  "originHash" : "073b6c843eb65d4d6cd504c38c7e4056455e687f5216def82dc7dbea8b7066e5",
   "pins" : [
     {
       "identity" : "capacitor-swift-pm",
@@ -35,6 +35,15 @@
       "state" : {
         "revision" : "4b28e6817c746be6bb710f2bcc0a7e8d9f9e3afa",
         "version" : "5.81.1"
+      }
+    },
+    {
+      "identity" : "swiftsdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/TelemetryDeck/SwiftSDK",
+      "state" : {
+        "revision" : "58f436299d3f6710bcedc18aff26480aaf1879fc",
+        "version" : "2.14.2"
       }
     }
   ],

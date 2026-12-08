@@ -169,6 +169,19 @@ const en = {
   'entry.mood': emoji => `Mood ${emoji}. Change`,
   'entry.addMood': 'Add mood',
   'entry.chooseMood': 'Choose a mood',
+
+  // Feedback (bottom of the main screen)
+  'feedback.send': 'Send feedback',
+  'feedback.subject': 'nu. feedback',
+
+  // One-question survey card (once, a week after install)
+  'survey.question': 'When do you usually use nu.?',
+  'survey.work': 'At work',
+  'survey.study': 'Studying',
+  'survey.chores': 'Chores',
+  'survey.endOfDay': 'End of day',
+  'survey.other': 'Other',
+  'survey.thanks': 'Thanks! That helps.',
 };
 
 const ko = {
@@ -301,6 +314,17 @@ const ko = {
   'entry.mood': emoji => `기분 ${emoji}. 바꾸기`,
   'entry.addMood': '기분 추가',
   'entry.chooseMood': '기분 고르기',
+
+  'feedback.send': '피드백 보내기',
+  'feedback.subject': 'nu. 피드백',
+
+  'survey.question': 'nu.를 주로 언제 쓰세요?',
+  'survey.work': '일하는 중',
+  'survey.study': '공부 중',
+  'survey.chores': '집안일',
+  'survey.endOfDay': '하루 정리할 때',
+  'survey.other': '기타',
+  'survey.thanks': '고마워요! 큰 도움이 돼요.',
 };
 
 const DICTS = { en, ko };
