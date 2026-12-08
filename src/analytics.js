@@ -54,6 +54,16 @@ export async function getAppInfo() {
   }
 }
 
+/** Opens Mail with `url` (mailto:). { opened, copied }: copied = no mail app, address on the clipboard. */
+export async function openFeedbackMail(url) {
+  if (!native) return { opened: false, copied: false };
+  try {
+    return await NuAnalytics.openFeedbackMail({ url });
+  } catch {
+    return { opened: false, copied: false };
+  }
+}
+
 export function markSurveyDone() {
   if (!native) return;
   NuAnalytics.markSurveyDone().catch(() => {});

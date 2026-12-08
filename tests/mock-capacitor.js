@@ -65,6 +65,12 @@ const analytics = {
     surveyDone: sessionStorage.getItem('__surveyDone') === '1',
   }),
   markSurveyDone: async () => { sessionStorage.setItem('__surveyDone', '1'); return {}; },
+  // localStorage __mockMailApp = '0' → no mail app (address copied instead). Last URL in window.__mailto
+  openFeedbackMail: async ({ url }) => {
+    window.__mailto = url;
+    const opened = localStorage.getItem('__mockMailApp') !== '0';
+    return { opened, copied: !opened };
+  },
 };
 
 export const Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios', isPluginAvailable: () => true };

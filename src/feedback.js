@@ -1,7 +1,7 @@
 // "Send feedback" link at the bottom of the main screen, and the one-question survey card shown
 // once, on the first launch a week after install. Both need the native app (versions, install
 // date), so neither appears in the browser build.
-import { getAppInfo, markSurveyDone, track, EVENT } from './analytics.js';
+import { getAppInfo, markSurveyDone, openFeedbackMail, track, EVENT } from './analytics.js';
 import { t } from './i18n.js';
 
 export const SURVEY_AFTER_DAYS = 7;
@@ -27,9 +27,15 @@ function initFeedbackLink(info, { tap }) {
   if (!info.feedbackEmail) return; // no address set in NuConfig.swift yet
   const btn = document.getElementById('feedbackBtn');
   btn.hidden = false;
-  btn.addEventListener('click', () => {
+  let resetTimer = null;
+  btn.addEventListener('click', async () => {
     tap();
-    window.location.href = feedbackMailto(info);
+    const { copied } = await openFeedbackMail(feedbackMailto(info));
+    if (!copied) return; // Mail opened (or nothing to do)
+    // No mail app: the address was copied instead; say so in the link itself for a moment
+    btn.textContent = t('feedback.copied', info.feedbackEmail);
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => { btn.textContent = t('feedback.send'); }, 2500);
   });
 }
 

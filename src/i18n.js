@@ -173,6 +173,7 @@ const en = {
   // Feedback (bottom of the main screen)
   'feedback.send': 'Send feedback',
   'feedback.subject': 'nu. feedback',
+  'feedback.copied': email => `Address copied: ${email}`,
 
   // One-question survey card (once, a week after install)
   'survey.question': 'When do you usually use nu.?',
@@ -317,6 +318,7 @@ const ko = {
 
   'feedback.send': '피드백 보내기',
   'feedback.subject': 'nu. 피드백',
+  'feedback.copied': email => `주소를 복사했어요: ${email}`,
 
   'survey.question': 'nu.를 주로 언제 쓰세요?',
   'survey.work': '일하는 중',

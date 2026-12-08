@@ -119,7 +119,8 @@ public class NuAnalyticsPlugin: CAPPlugin, CAPBridgedPlugin {
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "track", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "getInfo", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "markSurveyDone", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "markSurveyDone", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "openFeedbackMail", returnType: CAPPluginReturnPromise)
     ]
 
     /// `{ event: "log.created", params: { source: "app", ... } }`. Unknown events are ignored.
@@ -154,5 +155,24 @@ public class NuAnalyticsPlugin: CAPPlugin, CAPBridgedPlugin {
     @objc func markSurveyDone(_ call: CAPPluginCall) {
         NuInstall.surveyDone = true
         call.resolve()
+    }
+
+    /// `{ url: "mailto:…" }`. Opens the Mail app. When no app can take it (Mail deleted, or the
+    /// simulator), the feedback address is copied instead. Resolves `{ opened, copied }`.
+    @objc func openFeedbackMail(_ call: CAPPluginCall) {
+        guard let text = call.getString("url"), let url = URL(string: text), url.scheme == "mailto" else {
+            call.resolve(["opened": false, "copied": false]); return
+        }
+        DispatchQueue.main.async {
+            UIApplication.shared.open(url, options: [:]) { opened in
+                var copied = false
+                let email = NuConfig.feedbackEmail.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !opened && !email.isEmpty {
+                    UIPasteboard.general.string = email
+                    copied = true
+                }
+                call.resolve(["opened": opened, "copied": copied])
+            }
+        }
     }
 }
