@@ -11,6 +11,8 @@ import { restoreJournalIfEmpty, noteJournalChanged } from './journalMirror.js';
 import { initReminders, adoptRestoredReminders, afterEntryAdded, refreshReminderPremium, openCustomReminderTimes, syncReminders } from './reminders.js';
 import { initBackup } from './backup.js';
 import { initWidgetLaunch } from './widget.js';
+import { track, EVENT, countBucket, paywallTrigger } from './analytics.js';
+import { initFeedback } from './feedback.js';
 import { initEntryActions, buildEntryRow, commitEdit, isEditing } from './entryActions.js';
 import { t, translatePage, formatMonthDay, formatFullDate, formatMonthYear } from './i18n.js';
 
@@ -223,10 +225,17 @@ copyBtn.addEventListener('click', async () => {
 });
 
 /* ── Add entry ── */
+// Where the next entry is written from, for analytics: 'widget' for the first entry after a widget
+// tap opened the app, 'app' otherwise. (Notification replies are counted in reminders.js.)
+let entrySource = 'app';
+document.addEventListener('visibilitychange', () => { if (document.hidden) entrySource = 'app'; });
+
 function addEntry(text) {
   const entries = loadEntries();
   entries.push({ text: text.trim(), emoji: selectedEmoji, time: nowHHMM(), id: Date.now() });
   saveEntries(entries);
+  track(EVENT.logCreated, { source: entrySource, todayCountBucket: countBucket(entries.length) });
+  entrySource = 'app';
   renderTimeline(entries);
   renderRecap(entries);
 
@@ -444,6 +453,7 @@ function openPaywall({ source = 'default', theme = null } = {}) {
 
   paywallOverlay.classList.add('visible');
   syncBodyScrollLock();
+  track(EVENT.paywallViewed, { trigger: paywallTrigger(source) });
 }
 
 function closePaywall() {
@@ -486,6 +496,7 @@ unlockBtn.addEventListener('click', async () => {
   unlockBtn.disabled = false;
   unlockBtn.textContent = unlockLabel();
   if (result === 'success') {
+    track(EVENT.purchaseCompleted);
     onPremiumChange(true);
     afterUnlock();
   }
@@ -496,6 +507,7 @@ restoreBtn.addEventListener('click', async () => {
   const restored = await restorePurchases();
   restoreBtn.textContent = t('pw.restore');
   if (restored) {
+    track(EVENT.purchaseRestored);
     onPremiumChange(true);
     afterUnlock();
   } else {
@@ -575,6 +587,7 @@ function chooseTheme(key) {
 document.querySelectorAll('.theme-swatch').forEach(btn => {
   btn.addEventListener('click', () => {
     const key = btn.dataset.swatch;
+    const before = currentTheme();
     if (PREMIUM_THEMES.includes(key) && !isPremium) {
       openPaywall({ source: 'themes', theme: key });
       return;
@@ -588,9 +601,18 @@ document.querySelectorAll('.theme-swatch').forEach(btn => {
     } else {
       chooseTheme(key);
     }
+    trackThemeChange(before);
     tap();
   });
 });
+
+const currentTheme = () => document.documentElement.getAttribute('data-theme');
+
+/** theme.changed with the theme now showing, when a tap actually changed it from `before`. */
+function trackThemeChange(before) {
+  const theme = currentTheme();
+  if (theme !== before) track(EVENT.themeChanged, { themeName: theme });
+}
 
 themeToggle.addEventListener('click', () => {
   const current = document.documentElement.getAttribute('data-theme');
@@ -611,6 +633,7 @@ themeToggle.addEventListener('click', () => {
       applyTheme(target);
     }
   }
+  trackThemeChange(current);
 });
 
 /* ── Christmas event: on by default for everyone, November–December ── */
@@ -752,6 +775,7 @@ function openArchiveModal() {
   refreshArchiveModalState();
   archiveOverlay.classList.add('visible');
   document.body.style.overflow = 'hidden';
+  track(EVENT.historyOpened);
 }
 
 function closeArchiveModal() {
@@ -871,5 +895,9 @@ initWidgetLaunch({
     window.scrollTo(0, 0);
     input.blur(); // focusing an already-focused field would not bring the keyboard back
     input.focus();
+    entrySource = 'widget';
   },
 });
+
+// "Send feedback" link and the one-time survey card (native app only)
+initFeedback({ tap });

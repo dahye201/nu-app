@@ -2,6 +2,7 @@
 // Timestamps are never edited: an entry keeps its `time`, `id` and `pid`; only text and mood change.
 import { rememberDeletedReply, forgetDeletedReply } from './deletedReplies.js';
 import { t } from './i18n.js';
+import { track, EVENT } from './analytics.js';
 import { noteJournalChanged } from './journalMirror.js';
 
 const ACTION_W = 88;          // width of the red "Delete" action
@@ -28,6 +29,7 @@ function updateEntry(key, id, changes) {
   if (!entry) return;
   Object.assign(entry, changes);
   saveList(key, list);
+  track(EVENT.logEdited);
   deps.onChanged(key);
 }
 
@@ -37,6 +39,7 @@ function deleteEntry(key, id) {
   if (index < 0) return;
   const [removed] = list.splice(index, 1);
   saveList(key, list);
+  track(EVENT.logDeleted);
   rememberDeletedReply(removed.pid);
   deps.onChanged(key);
   showUndoToast(key, removed);

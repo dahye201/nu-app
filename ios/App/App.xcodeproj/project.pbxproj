@@ -8,6 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
+		A7A100000000000000000003 /* TelemetryDeck in Frameworks */ = {isa = PBXBuildFile; productRef = A7A100000000000000000002 /* TelemetryDeck */; };
+		A7A100000000000000000004 /* Analytics.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7A100000000000000000005 /* Analytics.swift */; };
+		A7A100000000000000000006 /* NuConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7A100000000000000000007 /* NuConfig.swift */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
 		504EC3081FED79650016851F /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504EC3071FED79650016851F /* AppDelegate.swift */; };
@@ -74,6 +77,8 @@
 		B10C0DE00000000000000006 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B10C0DE00000000000000007 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = ko.lproj/Localizable.strings; sourceTree = "<group>"; };
 		B10C0DE00000000000000009 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		A7A100000000000000000005 /* Analytics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Analytics.swift; sourceTree = "<group>"; };
+		A7A100000000000000000007 /* NuConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NuConfig.swift; sourceTree = "<group>"; };
 		B10C0DE0000000000000000A /* NuWidgetBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NuWidgetBridge.swift; sourceTree = "<group>"; };
 		B10C0DE0000000000000000B /* NuWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = NuWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -84,6 +89,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */,
+				A7A100000000000000000003 /* TelemetryDeck in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -125,6 +131,8 @@
 				7AC6004F9C5044BBA6ED0E18 /* NuReminders.swift */,
 				000583873AE7476B81155DF9 /* MainViewController.swift */,
 				B10C0DE0000000000000000A /* NuWidgetBridge.swift */,
+				A7A100000000000000000005 /* Analytics.swift */,
+				A7A100000000000000000007 /* NuConfig.swift */,
 				B10C0DE00000000000000009 /* App.entitlements */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
@@ -177,6 +185,7 @@
 			name = App;
 			packageProductDependencies = (
 				4D22ABE82AF431CB00220026 /* CapApp-SPM */,
+				A7A100000000000000000002 /* TelemetryDeck */,
 			);
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
@@ -231,6 +240,7 @@
 			mainGroup = 504EC2FB1FED79650016851F;
 			packageReferences = (
 				D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */,
+				A7A100000000000000000001 /* XCRemoteSwiftPackageReference "SwiftSDK" */,
 			);
 			productRefGroup = 504EC3051FED79650016851F /* Products */;
 			projectDirPath = "";
@@ -276,6 +286,8 @@
 				C5C30FB64F644A20A273E887 /* NuReminders.swift in Sources */,
 				89930C39368B443394C31CCA /* MainViewController.swift in Sources */,
 				B10C0DE00000000000000011 /* NuWidgetBridge.swift in Sources */,
+				A7A100000000000000000004 /* Analytics.swift in Sources */,
+				A7A100000000000000000006 /* NuConfig.swift in Sources */,
 				B10C0DE0000000000000000C /* NuWidgetShared.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -586,11 +598,27 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		A7A100000000000000000001 /* XCRemoteSwiftPackageReference "SwiftSDK" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/TelemetryDeck/SwiftSDK";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.14.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		4D22ABE82AF431CB00220026 /* CapApp-SPM */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = D4C12C0A2AAA248700AAC8A2 /* XCLocalSwiftPackageReference "CapApp-SPM" */;
 			productName = "CapApp-SPM";
+		};
+		A7A100000000000000000002 /* TelemetryDeck */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A7A100000000000000000001 /* XCRemoteSwiftPackageReference "SwiftSDK" */;
+			productName = TelemetryDeck;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

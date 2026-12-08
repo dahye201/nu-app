@@ -1189,6 +1189,88 @@
       color: var(--text);
     }
 
+    /* ── Footer: Send feedback ── */
+    .app-footer {
+      margin-top: 40px;
+      padding-bottom: 24px;
+    }
+
+    .feedback-btn { font-size: 12px; }
+    .feedback-btn[hidden] { display: none; }
+
+    /* ── Survey card (once, a week after install) ── */
+    .survey-card {
+      margin-top: 20px;
+      padding: 18px 18px 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--surface-border);
+    }
+
+    .survey-card[hidden] { display: none; }
+
+    .survey-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .survey-question {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .survey-close {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      margin: -4px -6px 0 0;
+      border: none;
+      border-radius: 50%;
+      background: none;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .survey-close:hover { color: var(--text); }
+
+    .survey-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .survey-option {
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 18px;
+      border: 1.5px solid var(--separator);
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .survey-option:hover { background: var(--emoji-hover); }
+
+    .survey-thanks {
+      display: none;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .survey-card.answered .survey-head,
+    .survey-card.answered .survey-options { display: none; }
+    .survey-card.answered .survey-thanks { display: block; }
+
     /* ── Show older logs button ── */
     /* Locked "N earlier entries today" row (free users) — styled as the last list row */
     .locked-row {
@@ -1747,6 +1829,16 @@
       </div>
     </div>
 
+    <!-- One-question survey, shown once a week after install (src/feedback.js) -->
+    <div class="survey-card" id="surveyCard" role="group" aria-labelledby="surveyQuestion" hidden>
+      <div class="survey-head">
+        <div class="survey-question" id="surveyQuestion" data-i18n="survey.question">When do you usually use nu.?</div>
+        <button type="button" class="survey-close" id="surveyClose" aria-label="Close" data-i18n-aria="common.close">×</button>
+      </div>
+      <div class="survey-options" id="surveyOptions"></div>
+      <div class="survey-thanks" data-i18n="survey.thanks">Thanks! That helps.</div>
+    </div>
+
     <hr class="divider">
 
     <!-- Timeline -->
@@ -1755,6 +1847,10 @@
     <!-- Recap -->
     <div class="recap" id="recap" style="display:none">
       <button class="copy-btn" id="copyBtn" data-i18n="main.copy">Copy today's log</button>
+    </div>
+
+    <div class="app-footer">
+      <button class="copy-btn feedback-btn" id="feedbackBtn" data-i18n="feedback.send" hidden>Send feedback</button>
     </div>
   </div>
 
